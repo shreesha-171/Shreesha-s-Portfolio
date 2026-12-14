@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shreesha R | Interactive Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="locked">
+
+  <!-- Background Music Element -->
+  <audio id="bgMusic" src="assets/music.mp3" preload="auto" loop></audio>
+
+  <!-- Floating Audio Controller -->
+  <button id="audioToggle" class="audio-pill hidden" aria-label="Toggle background music">
+    <span class="eq-bars" id="eqBars">
+      <i></i><i></i><i></i><i></i>
+    </span>
+    <span id="audioLabel">Music On</span>
+  </button>
+
+  <!-- =========================================================
+       STAGE 1: PROFESSIONAL ENTRY CURTAIN
+       ========================================================= -->
+  <section id="entryCurtain" class="entry-curtain" aria-label="Entry Gate">
+    <div class="bg-grid-overlay"></div>
+
+    <header class="curtain-top-bar">
+      <span>SHREESHA R</span>
+      <span>BENGALURU • 2026</span>
+    </header>
+
+    <div class="curtain-center">
+      <p class="curtain-kicker">INTERACTIVE DOSSIER</p>
+      <h1 class="curtain-title">SOFTWARE, CLOUD<br />&amp; AI ENGINEERING</h1>
+      <div class="curtain-line">
+        <span id="dragProgress" class="curtain-line-fill"></span>
+      </div>
+    </div>
+
+    <div class="drag-zone" id="dragHandle" role="button" tabindex="0" aria-label="Drag to top to enter">
+      <div class="minimal-chevrons" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 15 12 9 18 15"></polyline>
+        </svg>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 15 12 9 18 15"></polyline>
+        </svg>
+      </div>
+      <span class="drag-text">Drag to top</span>
+    </div>
+  </section>
+
+  <!-- Floating Navigation Bar -->
+  <nav id="mainNav" class="floating-nav">
+    <a href="#revealPage" class="nav-brand">SR.</a>
+    <div class="nav-links">
+      <a href="#introPage">About</a>
+      <a href="#educationPage">Education</a>
+      <a href="#skillsPage">Tech Stack</a>
+      <a href="#projectsPage">Projects</a>
+      <a href="#experiencePage">Experience &amp; Certs</a>
+    </div>
+  </nav>
+
+  <!-- =========================================================
+       STAGE 2: REVEAL PAGE (Twin Flexible Boxes + Add-ons)
+       ========================================================= -->
+  <main id="portfolioContent">
+    <section id="revealPage" class="page-section reveal-section">
+      <div class="bg-grid-overlay"></div>
+      <div class="cursor-glow" id="cursorGlow"></div>
+
+      <div class="split-frames" id="splitFrames">
+
+        <!-- LEFT BOX: Flexible Natural Aspect-Ratio Image Reveal -->
+        <div class="frame-box reveal-box tilt-card" id="revealBox" role="button" tabindex="0" aria-label="Tap anywhere within this box to reveal image and play music">
+          <img
+            id="profileImage"
+            src="assets/profile.jpg"
+            alt="Shreesha R Portrait"
+            onerror="this.src='data:image/svg+xml;utf8,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 400 500%22><defs><linearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22><stop offset=%220%25%22 stop-color=%22%2316161a%22/><stop offset=%22100%25%22 stop-color=%22%232e080d%22/></linearGradient></defs><rect width=%22400%22 height=%22500%22 fill=%22url(%23g)%22/><circle cx=%22200%22 cy=%22185%22 r=%2268%22 fill=%22%23f40b24%22 opacity=%220.85%22/><path d=%22M95 420 C95 320, 305 320, 305 420%22 fill=%22%23f40b24%22 opacity=%220.85%22/><text x=%22200%22 y=%22465%22 fill=%22%23ffffff%22 font-family=%22sans-serif%22 font-size=%2216%22 text-anchor=%22middle%22 opacity=%220.7%22>Add assets/profile.jpg</text></svg>'"
+          />
+
+          <canvas id="revealCanvas"></canvas>
+
+          <div class="reveal-overlay-text" id="revealPrompt">
+            <span class="pulse-ring"></span>
+            <p>tap anywhere<br />within this box to<br />reveal image</p>
+          </div>
+
+          <button id="replayRevealBtn" class="replay-btn hidden" type="button" title="Replay Reveal Animation">
+            ↻ Replay
+          </button>
+
+          <div class="frame-name-tag">Shreesha R</div>
+        </div>
+
+        <!-- RIGHT BOX: Exact Replica Dimensions + Upgraded Dark Glass UI -->
+        <div class="frame-box details-box tilt-card" id="detailsBox">
+          <div class="details-top">
+            <div class="status-pill">
+              <span class="status-dot"></span>
+              <span>Open to Opportunities • 2026</span>
+            </div>
+            <h2 class="details-heading">Details</h2>
+            <div class="role-pills">
+              <span>Full-Stack</span>
+              <span>Cloud &amp; DevSecOps</span>
+              <span>Agentic AI</span>
+            </div>
+          </div>
+
+          <div class="details-block">
+            <span class="block-label">Contact Details</span>
+            <ul class="contact-list">
+              <li>
+                <span class="icon-badge">📍</span>
+                <span>Bengaluru, Karnataka, India</span>
+              </li>
+              <li>
+                <span class="icon-badge">📞</span>
+                <button class="copy-chip" data-copy="+917349057581" title="Click to copy phone">
+                  +91-7349057581
+                </button>
+              </li>
+              <li>
+                <span class="icon-badge">✉️</span>
+                <button class="copy-chip" data-copy="shreeshar838@gmail.com" title="Click to copy email">
+                  shreeshar838@gmail.com
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div class="details-block">
+            <span class="block-label">Other Platform Links</span>
+            <div class="platform-links">
+              <a href="https://github.com/shreesha-171" target="_blank" rel="noopener noreferrer" class="platform-btn">
+                GitHub <span>↗</span>
+              </a>
+              <a href="https://linkedin.com/in/shreesha-r-a90a5734b" target="_blank" rel="noopener noreferrer" class="platform-btn">
+                LinkedIn <span>↗</span>
+              </a>
+              <a href="#projectsPage" class="platform-btn">
+                Featured Builds <span>↓</span>
+              </a>
+              <a href="#experiencePage" class="platform-btn">
+                Certificates <span>↓</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Downward Chevron to Intro Page -->
+      <a href="#introPage" id="scrollToIntro" class="down-chevron" aria-label="Scroll to Introduction">
+        <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- =========================================================
+         STAGE 3: INTRO PAGE
+         ========================================================= -->
+    <section id="introPage" class="page-section intro-section">
+      <div class="container narrow-center">
+        <span class="section-tag">01 // WHO I AM</span>
+        <h2 class="section-title">About / Introduction</h2>
+        <p class="intro-paragraph">
+          I’m <strong>Shreesha R</strong>, a Computer Science &amp; Engineering graduate from Bengaluru passionate about building resilient full-stack web applications, cloud-native DevSecOps pipelines, and practical AI-driven tools. From architecting real-time geospatial route visualizers and proctored examination platforms to automating lead qualification with agentic AI workflows, I enjoy turning complex engineering problems into clean, interactive experiences.
+        </p>
+
+        <div class="quick-stats">
+          <div class="stat-card">
+            <span class="stat-num">2026</span>
+            <span class="stat-desc">B.E. CSE Graduate</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">3+</span>
+            <span class="stat-desc">Tech Internships</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-num">5+</span>
+            <span class="stat-desc">Deployed Systems</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4A: EDUCATION
+         ========================================================= -->
+    <section id="educationPage" class="page-section dark-section">
+      <div class="container">
+        <span class="section-tag">02 // ACADEMIC FOUNDATION</span>
+        <h2 class="section-title">Education</h2>
+
+        <div class="timeline">
+          <article class="timeline-card">
+            <div class="timeline-dot"></div>
+            <div class="timeline-meta">2023 – 2026</div>
+            <h3>Bachelor of Engineering (B.E.) in Computer Science &amp; Engineering</h3>
+            <p class="institution">New Horizon College of Engineering, Bengaluru</p>
+            <div class="grade-badge">CGPA: 8.11 / 10</div>
+            <p class="card-detail">
+              Undergraduate holder from Visvesvaraya Technological University (VTU).
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-dot"></div>
+            <div class="timeline-meta">2020 – 2023</div>
+            <h3>Diploma in Computer Science &amp; Engineering</h3>
+            <p class="institution">MEI Polytechnic, Bengaluru</p>
+            <div class="grade-badge">CGPA: 8.88 / 10</div>
+            <p class="card-detail">
+              Diploma holder from directorate of technical education karnataka.
+            </p>
+          </article>
+
+          <article class="timeline-card">
+            <div class="timeline-dot"></div>
+            <div class="timeline-meta">2019 – 2020</div>
+            <h3>Secondary School Leaving Certificate</h3>
+            <p class="institution">Sri Mahadeva High School, Bengaluru</p>
+            <div class="grade-badge">Percentage: 78.88 / 100</div>
+            <p class="card-detail">
+              SSLC passed out from Karnataka Secondary Education Examination Board (KSEEB).
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4B: TECHNOLOGIES KNOWN
+         ========================================================= -->
+    <section id="skillsPage" class="page-section crimson-dark-section">
+      <div class="container">
+        <span class="section-tag">03 // ARSENAL</span>
+        <h2 class="section-title">Technologies Known</h2>
+
+        <div class="filter-bar" role="tablist">
+          <button class="filter-btn active" data-filter="all">All Stack</button>
+          <button class="filter-btn" data-filter="languages">Languages</button>
+          <button class="filter-btn" data-filter="web-ai">Web &amp; AI</button>
+          <button class="filter-btn" data-filter="cloud">Cloud &amp; DevSecOps</button>
+          <button class="filter-btn" data-filter="db">Databases</button>
+        </div>
+
+        <div class="tech-grid" id="techGrid">
+          <div class="tech-card" data-category="languages">
+            <h4>Java</h4>
+            <span>OOP, Backend &amp; Console Engines</span>
+          </div>
+          <div class="tech-card" data-category="languages">
+            <h4>Python</h4>
+            <span>OpenCV, AI Automation &amp; Scripting</span>
+          </div>
+          <div class="tech-card" data-category="languages">
+            <h4>JavaScript (ES6+)</h4>
+            <span>Async UI, DOM &amp; Browser Extensions</span>
+          </div>
+          <div class="tech-card" data-category="web-ai">
+            <h4>Node.js &amp; Express</h4>
+            <span>REST APIs, Auth &amp; Session Security</span>
+          </div>
+          <div class="tech-card" data-category="web-ai">
+            <h4>React &amp; HTML/CSS</h4>
+            <span>Interactive SPAs &amp; Responsive Design</span>
+          </div>
+          <div class="tech-card" data-category="web-ai">
+            <h4>Agentic AI &amp; OpenCV</h4>
+            <span>LLM Workflows &amp; Real-Time Vision</span>
+          </div>
+          <div class="tech-card" data-category="cloud">
+            <h4>AWS (EC2 / IAM)</h4>
+            <span>Cloud Hosting &amp; Access Governance</span>
+          </div>
+          <div class="tech-card" data-category="cloud">
+            <h4>Docker &amp; Kubernetes (k3s)</h4>
+            <span>Container Orchestration</span>
+          </div>
+          <div class="tech-card" data-category="cloud">
+            <h4>Terraform &amp; GitHub Actions</h4>
+            <span>IaC, Gitleaks &amp; Trivy CI/CD</span>
+          </div>
+          <div class="tech-card" data-category="cloud">
+            <h4>Linux / Kali Linux</h4>
+            <span>Shell Scripting &amp; Security Audits</span>
+          </div>
+          <div class="tech-card" data-category="db">
+            <h4>MongoDB</h4>
+            <span>Document Store &amp; Aggregation</span>
+          </div>
+          <div class="tech-card" data-category="db">
+            <h4>SQL / MySQL</h4>
+            <span>Relational Schema &amp; Query Tuning</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4C: PROJECTS
+         ========================================================= -->
+    <section id="projectsPage" class="page-section dark-section">
+      <div class="container">
+        <span class="section-tag">04 // SELECTED BUILDS</span>
+        <h2 class="section-title">Projects</h2>
+
+        <div class="projects-grid">
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Cloud + Geospatial Web App</span>
+              <a href="https://github.com/shreesha-171" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+            <h3>ShadowSide Route Map</h3>
+            <p>
+              Calculates real-time solar azimuth and shadow casting along driving routes using SunCalc, OSRM, and Nominatim—deployed on AWS EC2 with Docker, k3s, Terraform, and a DevSecOps pipeline (Gitleaks + Trivy).
+            </p>
+            <div class="tag-row">
+              <span>JavaScript</span><span>AWS</span><span>k3s</span><span>Terraform</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Full-Stack Security</span>
+              <a href="https://github.com/shreesha-171" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+            <h3>Secure Online Examination System</h3>
+            <p>
+              End-to-end proctored exam platform featuring role-based student/admin authentication, request rate limiting, hardened session management, and live webcam monitoring.
+            </p>
+            <div class="tag-row">
+              <span>Node.js</span><span>WebRTC</span><span>Security</span><span>REST API</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Agentic AI Workflow</span>
+              <a href="https://github.com/shreesha-171" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+            <h3>Automotive Dealership AI Lead Qualifier</h3>
+            <p>
+              Conversational AI agent that captures buyer preferences, scores purchase intent in real time, and routes qualified automotive leads to dealership sales pipelines.
+            </p>
+            <div class="tag-row">
+              <span>Python</span><span>Agentic AI</span><span>Automation</span>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-type">Computer Vision</span>
+              <a href="https://github.com/shreesha-171" target="_blank" rel="noopener noreferrer">Code ↗</a>
+            </div>
+            <h3>Intellectual Resume Retrieval System</h3>
+            <p>
+              Automated candidate screening pipeline combining document retrieval with optimized Haar cascade and pre-trained facial recognition models, cutting verification time from minutes to seconds.
+            </p>
+            <div class="tag-row">
+              <span>Python</span><span>OpenCV</span><span>ML Models</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         STAGE 4D: EXPERIENCE & CERTIFICATES
+         ========================================================= -->
+    <section id="experiencePage" class="page-section crimson-dark-section">
+      <div class="container">
+        <span class="section-tag">05 // CREDENTIALS</span>
+        <h2 class="section-title">Experience &amp; Certificates</h2>
+
+        <div class="exp-grid">
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>AI Intern</h3>
+                <p class="org">Learner's Byte (Bharat Unnati AI Fellowship)</p>
+              </div>
+              <span class="badge">Internship</span>
+            </div>
+            <p>Designed and tested agentic AI workflows, prompt pipelines, and intelligent automation modules for real-world business use cases.</p>
+            <button
+              class="view-cert-btn"
+              data-title="AI Internship Certificate — Learner's Byte"
+              data-issuer="Learner's Byte (Bharat Unnati AI Fellowship)"
+              data-date="2026"
+              data-img="assets/cert-learnersbyte.jpg"
+            >
+              View Certificate ↗
+            </button>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>Cybersecurity Intern</h3>
+                <p class="org">CySecK — IISc Campus, Bengaluru</p>
+              </div>
+              <span class="badge">Internship</span>
+            </div>
+            <p>Completed intensive cybersecurity training, threat analysis labs, and defensive security workflows at the Karnataka Centre of Excellence in Cyber Security.</p>
+            <button
+              class="view-cert-btn"
+              data-title="Cybersecurity Program & Internship — CySecK"
+              data-issuer="CySecK (IISc Bengaluru)"
+              data-date="2026"
+              data-img="assets/cert-cyseck.jpg"
+            >
+              View Certificate ↗
+            </button>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>Cloud Computing Intern</h3>
+                <p class="org">Ecoders</p>
+              </div>
+              <span class="badge">Internship</span>
+            </div>
+            <p>Provisioned cloud compute instances, configured IAM security policies, and containerized web services for scalable deployment.</p>
+            <button
+              class="view-cert-btn"
+              data-title="Cloud Computing Internship — Ecoders"
+              data-issuer="Ecoders"
+              data-date="2026"
+              data-img="assets/cert-ecoders.jpg"
+            >
+              View Certificate ↗
+            </button>
+          </article>
+
+          <article class="exp-card">
+            <div class="exp-header">
+              <div>
+                <h3>AWS Cloud Practitioner &amp; NPTEL Certifications</h3>
+                <p class="org">Amazon Web Services / IIT Madras SWAYAM-NPTEL</p>
+              </div>
+              <span class="badge">Certification</span>
+            </div>
+            <p>Certified in AWS Cloud fundamentals, Cloud Computing, Blockchain technologies, and published research at ICSICE 2025.</p>
+            <button
+              class="view-cert-btn"
+              data-title="AWS Cloud Practitioner & NPTEL Credentials"
+              data-issuer="AWS / SWAYAM-NPTEL (IIT Madras)"
+              data-date="2025 – 2026"
+              data-img="assets/cert-aws.jpg"
+            >
+              View Certificate ↗
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <p>© 2026 Shreesha R • Built with HTML, CSS &amp; Vanilla JavaScript</p>
+    </footer>
+  </main>
+
+  <!-- Certificate Lightbox Modal -->
+  <div id="certModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <button id="closeModalBtn" class="modal-close" aria-label="Close modal">✕</button>
+      <span class="section-tag" id="modalIssuer">ISSUER</span>
+      <h3 id="modalTitle">Certificate Title</h3>
+      <p id="modalDate" class="modal-date">2026</p>
+      <div class="cert-preview-frame">
+        <img id="modalCertImg" src="" alt="Certificate Preview" />
+        <div id="certFallbackBox" class="cert-fallback hidden">
+          <div class="cert-seal">★ VERIFIED CREDENTIAL ★</div>
+          <h4 id="fallbackCertName">Certificate</h4>
+          <p>Awarded to <strong>Shreesha R</strong></p>
+          <small>Place your scanned certificate image in <code>assets/</code> to display it here.</small>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast">Copied to clipboard!</div>
+
+  <script src="script.js"></script>
+</body>
+</html>
