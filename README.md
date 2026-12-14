@@ -2,7 +2,7 @@
 
 An interactive, single-page developer portfolio designed around a multi-stage reveal flow (**Entry Gate → Glitch Portrait Reveal → Introduction → Resume Dossier**). Built with pure HTML, CSS, and Vanilla JavaScript with zero external frameworks.
 
-🔗 **Live Site:** [https://shreesha-171.github.io/Shreesha-Portfolio/](https://shreesha-171.github.io/Shreesha-Portfolio/)
+🔗 **Live Site:** [https://shreesha-171.github.io/Shreesha-s-Portfolio/](https://shreesha-171.github.io/Shreesha-s-Portfolio/)
 
 ---
 
